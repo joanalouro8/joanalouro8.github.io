@@ -627,14 +627,14 @@
         </p>
 
         <div class="tags">
-            TypeScript · Python · Cloudflare Workers · D1 · R2 · Queues · React · Pyodide (Wasm)
+            TypeScript · Python · Cloudflare Workers · D1 · R2 · Queues · React · Pyodide
         </div>
 
         <p>
             An end-to-end meta-learning platform that benchmarks missing-data imputation algorithms across reference datasets and learns to select the optimal imputer for unseen tabular data.
         </p>
 
-        <h4>Architecture &amp; Engineering Highlights</h4>
+        <h4>Architecture and Engineering Highlights</h4>
 
         <ul>
             <li>
@@ -642,16 +642,13 @@
             </li>
 
             <li>
-                <strong>Privacy-Preserving Browser Inference:</strong> Compiled the Python feature-extraction and imputation pipeline to WebAssembly via Pyodide inside a Web Worker—allowing users to clean CSVs locally with zero server uploads and zero train/serve skew.
+                <strong>Privacy-Preserving Browser Inference:</strong> Compiled the Python feature-extraction and imputation pipeline to WebAssembly via Pyodide inside a Web Worker that allows users to clean CSVs locally with zero server uploads and zero train/serve skew.
             </li>
 
             <li>
-                <strong>Distributed Reliability:</strong> Enforced idempotent experiment creation via <code>Idempotency-Key</code> headers, atomic job claiming in D1 (<code>UPDATE … RETURNING</code>), and database-level uniqueness constraints to prevent duplicate runs.
+                <strong>Distributed Reliability:</strong> Enforced idempotent experiment creation, atomic job claiming in D1, and database-level uniqueness constraints to prevent duplicate runs.
             </li>
 
-            <li>
-                <strong>Leakage-Free Meta-Learning:</strong> Extracted statistical meta-features strictly from masked datasets and validated algorithm selection via leave-one-dataset-out cross-validation against single-imputer baselines.
-            </li>
         </ul>
 
         <div class="project-links">
