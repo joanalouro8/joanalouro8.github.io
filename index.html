@@ -430,7 +430,7 @@
 
     <section id="projects">
 
-        <h2>Projects & Experience</h2>
+        <h2>Projects and Experience</h2>
 
         <p style="margin-bottom: 30px;">
             A selection of my academic projects, engineering experience
@@ -439,6 +439,30 @@
 
 
         <div class="projects">
+
+
+            <!-- Adaptive Missing-Value Imputation Platform -->
+
+            <button class="card" data-project="imputation">
+
+                <div>
+                    <h3>Adaptive Missing-Value Imputation Platform</h3>
+
+                    <p>
+                        Meta-learning imputation engine with an edge control plane and browser-side WebAssembly inference.
+                    </p>
+
+                    <div class="tags">
+                        TypeScript · Python · Cloudflare Workers · D1 · R2 · Pyodide
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <span>View project &amp; live demo</span>
+                    <span>→</span>
+                </div>
+
+            </button>
 
 
             <!-- Bosch Future Mobility Challenge -->
@@ -594,6 +618,61 @@
 
     <!-- Project Details (Hidden Templates) -->
 
+    <template id="imputation">
+
+        <h2 id="modalTitle">Adaptive Missing-Value Imputation Platform</h2>
+
+        <p>
+            <strong>Full-Stack ML Systems · Edge Control Plane &amp; Zero-Upload Inference</strong>
+        </p>
+
+        <div class="tags">
+            TypeScript · Python · Cloudflare Workers · D1 · R2 · Queues · React · Pyodide (Wasm)
+        </div>
+
+        <p>
+            An end-to-end meta-learning platform that benchmarks missing-data imputation algorithms across reference datasets and learns to select the optimal imputer for unseen tabular data.
+        </p>
+
+        <h4>Architecture &amp; Engineering Highlights</h4>
+
+        <ul>
+            <li>
+                <strong>Edge Control Plane:</strong> Built a lightweight REST orchestration layer on Cloudflare Workers (Hono + TypeScript), pairing D1 for relational state with R2 for dataset artifacts and Queues (with dead-letter handling) for asynchronous experiment dispatch.
+            </li>
+
+            <li>
+                <strong>Privacy-Preserving Browser Inference:</strong> Compiled the Python feature-extraction and imputation pipeline to WebAssembly via Pyodide inside a Web Worker—allowing users to clean CSVs locally with zero server uploads and zero train/serve skew.
+            </li>
+
+            <li>
+                <strong>Distributed Reliability:</strong> Enforced idempotent experiment creation via <code>Idempotency-Key</code> headers, atomic job claiming in D1 (<code>UPDATE … RETURNING</code>), and database-level uniqueness constraints to prevent duplicate runs.
+            </li>
+
+            <li>
+                <strong>Leakage-Free Meta-Learning:</strong> Extracted statistical meta-features strictly from masked datasets and validated algorithm selection via leave-one-dataset-out cross-validation against single-imputer baselines.
+            </li>
+        </ul>
+
+        <div class="project-links">
+
+            <a href="https://auto-imputation.joana-dev.workers.dev"
+               target="_blank"
+               rel="noopener noreferrer">
+                Live Demo →
+            </a>
+
+            <a href="https://github.com/joanalouro8/Adaptive-Missing-Value-Imputation-Platform"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub Repository →
+            </a>
+
+        </div>
+
+    </template>
+
+
     <template id="bosch">
 
         <h2 id="modalTitle">Bosch Future Mobility Challenge 2026</h2>
@@ -734,16 +813,6 @@
                 autonomous system before the competition judges.
             </li>
         </ul>
-
-        <div class="project-links">
-
-            <a href="https://github.com/fs-feup/autonomous-systems"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub Repository →
-            </a>
-
-        </div>
 
     </template>
 
